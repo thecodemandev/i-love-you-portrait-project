@@ -1,75 +1,252 @@
-# I Love You Portrait Studio 💖
+# 💖 I Love You Portrait Studio — V15
 
-A creative text-mosaic portrait application that transforms your uploaded photos into beautiful portraits made entirely from customizable text.
+**Transform your photographs into beautiful text-based mosaic portraits.**
+
+I Love You Portrait Studio is a creative browser-based application that converts uploaded photographs into artistic text portraits, with customizable typography, glow effects, colour tones and interactive magnifying lens effects.
+
+---
 
 ## ✨ Features
 
-- Upload your own photo.
-- Convert photos into text-based mosaic portraits.
+### Text Portrait Studio
+- Upload personal photographs.
+- Convert photographs into text-based mosaic portraits.
 - Customize portrait text.
-- Display text in different languages.
-- Adjust text glow intensity and visibility.
-- Apply text portrait effects.
-- Explore glow-inspired photo tones.
-- Use the magnifying lens to inspect portrait details.
-- Customize lens text outline colours.
-- Smooth zoom and interactive preview.
+- Support for different text languages.
+- Text visibility adjustment.
+- Text glow intensity adjustment.
 
-## 💻 Requirements
+### Visual Effects
+- Glow-inspired photo tones.
+- Text outline colour customization.
+- Multiple portrait visual styles.
+- Enhanced text visibility.
 
-- Windows, macOS, or Linux.
-- A modern web browser (Chrome, Edge, Firefox, etc.).
-- Visual Studio Code (recommended for development).
-- Live Server extension for VS Code (recommended).
+### Interactive Magnifying Lens
+- Interactive cursor-based magnification.
+- Zoom-based portrait inspection.
+- Customizable lens outline colours.
+- Glow-inspired lens appearance.
 
-## 🚀 Setup Guide
+---
 
-### Option 1: Run Locally
+## 💻 System Requirements
 
-1. Download or clone this repository.
-2. Extract the project ZIP if downloaded.
-3. Open the project folder in Visual Studio Code.
-4. Locate `index.html`.
-5. Right-click `index.html`.
-6. Select **Open with Live Server**.
-7. The application will open in your browser.
+| Requirement | Recommended |
+|---|---|
+| Operating System | Windows 10/11, macOS or Linux |
+| Browser | Latest Chrome, Edge or Firefox |
+| Code Editor | Visual Studio Code |
+| Internet | Required for downloading software |
+| RAM | 4 GB or higher recommended |
 
-### Option 2: Clone Using Git
+## 🧰 Required Software & Installation
 
-```bash
+### 1. Visual Studio Code
+
+Purpose: Open, edit and manage project files.
+
+Download: https://code.visualstudio.com/
+
+### 2. Google Chrome
+
+Purpose: Run and test the application.
+
+Download: https://www.google.com/chrome/
+
+### 3. Git
+
+Purpose: Clone the repository and manage project versions.
+
+Download: https://git-scm.com/downloads
+
+Check installation:
+
+```powershell
+git --version
+```
+
+### 4. Live Server Extension
+
+Purpose: Run the project through a local development server.
+
+Extension: https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
+
+Install through VS Code terminal:
+
+```powershell
+code --install-extension ritwickdey.LiveServer
+```
+
+### 5. Node.js (Optional)
+
+Node.js is optional for the basic static website workflow. Install it only if future development tools require it.
+
+Download: https://nodejs.org/
+
+Check installation:
+
+```powershell
+node --version
+npm.cmd --version
+```
+
+---
+
+## 🚀 Installation Guide
+
+### Method 1 — Download ZIP
+
+1. Open this GitHub repository.
+2. Click the green Code button.
+3. Select Download ZIP.
+4. Extract the downloaded ZIP.
+5. Open the V15 project folder in Visual Studio Code.
+6. Locate `index.html`.
+7. Right-click the file.
+8. Select Open with Live Server.
+
+### Method 2 — Clone Using Git
+
+Open PowerShell or VS Code terminal:
+
+```powershell
 git clone https://github.com/thecodemandev/i-love-you-portrait-project.git
 ```
 
-Open the downloaded project folder in VS Code and locate the V15 project folder containing `index.html`.
+Move into the downloaded repository:
+
+```powershell
+cd i-love-you-portrait-project
+```
+
+Inspect the files:
+
+```powershell
+dir
+```
+
+Open the project in Visual Studio Code:
+
+```powershell
+code .
+```
+
+If V15 is inside a nested folder, open that folder containing `index.html`.
+
+---
+
+## ▶️ Run the Application
+
+### Using Live Server
+
+1. Open the V15 folder in VS Code.
+2. Find `index.html`.
+3. Right-click it.
+4. Choose Open with Live Server.
+5. Your default browser will open the application.
+
+### Using Python (Alternative)
+
+If Python is installed, open the terminal inside the folder containing `index.html`:
+
+```powershell
+python --version
+```
+
+Start a local server:
+
+```powershell
+python -m http.server 5500
+```
+
+Open this address in your browser:
+
+http://localhost:5500
+
+To stop the server, press:
+
+`Ctrl + C`
+
+---
 
 ## 📖 How to Use
 
-1. Open the application in your browser.
-2. Upload the photo you want to transform.
-3. Customize the text displayed in your portrait.
-4. Select or customize the available text language.
-5. Adjust text visibility and glow intensity.
-6. Explore the available portrait and glow effects.
-7. Move your cursor over the portrait to explore the magnifying lens.
-8. Customize lens outline colours and visual tones.
-9. Preview your final artwork.
-10. Use the application's available export or save option to save your creation.
+### Step 1 — Upload Photograph
+Open the application and select the photograph you want to transform.
 
-## 🛠️ Technology
+### Step 2 — Customize Text
+Enter your preferred text and choose the available language or text variation.
 
-- HTML
-- CSS
-- JavaScript
+### Step 3 — Adjust Text Portrait
+Use the Text Portrait controls to customize:
+- Text visibility.
+- Text glow intensity.
+- Available portrait settings.
+
+### Step 4 — Explore Visual Effects
+Experiment with the available glow-inspired photo tones and text outline colours.
+
+### Step 5 — Use Magnifying Lens
+Move your cursor over different areas of the portrait to explore the magnified details.
+
+Customize the available lens outline colours and visual tones.
+
+### Step 6 — Preview Your Artwork
+Review the final portrait and use the available save or export controls in the application.
+
+---
+
+## 🛠️ Technology Stack
+
+- HTML5 — Application structure.
+- CSS3 — Layout, styling and visual effects.
+- JavaScript — Application logic and interactive functionality.
+
+No backend server is required for the basic browser-based workflow.
+
+---
+
+## 🧪 Troubleshooting
+
+| Problem | Possible Solution |
+|---|---|
+| Live Server not appearing | Install or enable Live Server |
+| Application not opening | Check that `index.html` exists |
+| Image not loading | Try JPG, PNG or another supported image format |
+| Browser freezes | Try a smaller image and close unnecessary tabs |
+| Git command not working | Install Git and restart the terminal |
+| Changes not visible | Refresh the browser |
+
+---
+
+## 📁 Project Structure
+
+The V15 project folder should contain the main application files, including:
+
+- `index.html` — Main application page.
+- CSS files — Application styling.
+- JavaScript files — Application functionality.
+- Assets — Images, icons or other supporting resources, if included.
+- `README.md` — Project documentation.
+
+---
 
 ## 👨‍💻 Developer
 
 **The Code Man**
 
-GitHub: [@thecodemandev](https://github.com/thecodemandev)
+GitHub: https://github.com/thecodemandev
 
-## 📌 Project Version
+Project Repository:
 
-**V15**
+https://github.com/thecodemandev/i-love-you-portrait-project
+
+## 📌 Version Information
+
+**Current Version: V15**
+
+This project is developed as a creative text-mosaic portrait experience.
 
 ---
 
