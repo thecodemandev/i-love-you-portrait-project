@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0812">
+<title>I Love You Portrait Studio V15</title>
+<style>
+:root{color-scheme:dark;--pink:#ff75bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b2451,#100c1a 48%,#08070e);color:#f8f2ff;font-family:Inter,system-ui,"Segoe UI",sans-serif}
+.app{max-width:1380px;margin:auto;padding:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+h1{font-size:26px;margin:0}.muted{color:#b9adc5;font-size:13px;margin-top:4px}.tag{border:1px solid #60416e;border-radius:30px;padding:8px 12px;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px}.viewer,.panel{background:#151020;border:1px solid #392946;border-radius:18px;box-shadow:0 18px 50px #0006}
+.viewer{padding:12px;min-height:560px;display:flex;flex-direction:column}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 2px 12px}
+button,.upload{background:#261b32;border:1px solid #574064;color:#fff;border-radius:10px;padding:10px 13px;font-weight:650;font-size:13px;cursor:pointer}
+button:hover,.upload:hover{border-color:#ff75bd}.primary{background:linear-gradient(110deg,#e64e9d,#9668ed);border:0}
+button:disabled{opacity:.4;cursor:not-allowed}input[type=file]{display:none}.spacer{flex:1}
+.stage{position:relative;min-height:440px;flex:1;background:#050409;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+canvas{display:block;max-width:100%;max-height:calc(100vh - 180px);width:auto;height:auto;cursor:none}
+.empty{position:absolute;text-align:center;max-width:350px;padding:20px;color:#b9adca;pointer-events:none}.empty strong{display:block;color:white;font-size:18px;margin-bottom:8px}
+.panel{padding:17px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.panel h2{font-size:15px;margin:0 0 14px}.section{border-top:1px solid #382844;padding-top:14px;margin-top:5px}.section h3{font-size:12px;color:#ffadd7;letter-spacing:.4px;margin:0 0 13px;text-transform:uppercase}
+.control{margin-bottom:14px}.control label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px;color:#e1d6eb}.val{color:#ff9bce;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#ed70b7}select{width:100%;padding:10px;background:#261b32;color:white;border:1px solid #574064;border-radius:9px}
+.status{font-size:12px;color:#b5a9c0;padding:9px 3px 0}.hint{font-size:11px;line-height:1.55;color:#a89caf;border-top:1px solid #382844;padding-top:12px;margin-top:4px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.panel{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.panel h2,.hint,.section{grid-column:1/-1}}
+@media(max-width:560px){.app{padding:12px}.tag{display:none}.viewer{min-height:410px}.stage{min-height:330px}.panel{padding:13px;grid-template-columns:1fr 1fr}h1{font-size:21px}}
+</style>
+</head>
+<body><div class="app">
+<header class="head"><div><h1>♡ I Love You Portrait</h1><div class="muted">A continuous, edge-to-edge text portrait inspired by your reference.</div></div><div class="tag">V15 · HIGH-DETAIL TEXT PORTRAIT</div></header>
+<div class="layout">
+<section class="viewer">
+<div class="bar"><label class="upload" for="file">＋ Choose photo</label><input id="file" type="file" accept="image/*"><button id="reset" disabled>Reset lens</button><span class="spacer"></span><button id="save" class="primary" disabled>↓ Save PNG</button></div>
+<div class="stage"><canvas id="art"></canvas><div class="empty" id="empty"><strong>Give your photo a glow-up</strong>Upload a photo. Its brightness and details will be rebuilt using text only. Move your mouse to explore the zoom lens.</div></div>
+<div class="status" id="status">Choose a photo to begin.</div>
+</section>
+<aside class="panel">
+<h2>✧ Studio controls</h2>
+<div class="section"><h3>Customize your words</h3>
+<div class="control"><label for="customText">Main text</label><input id="customText" type="text" value="I LOVE YOU" maxlength="60" style="width:100%;padding:10px;background:#261b32;color:white;border:1px solid #574064;border-radius:9px"></div>
+<div class="control"><label for="translations">Translations / language versions <span class="val">one per line</span></label><textarea id="translations" rows="6" style="width:100%;resize:vertical;padding:10px;background:#261b32;color:white;border:1px solid #574064;border-radius:9px;font:12px/1.5 system-ui;color:#fff">TE AMO
+JE T'AIME
+TI AMO
+ICH LIEBE DICH
+愛してる
+사랑해
+Я ТЕБЯ ЛЮБЛЮ
+SENI SEVIYORUM
+EU TE AMO
+我爱你
+मैं तुमसे प्यार करता हूँ
+আমি তোমাকে ভালোবাসি
+நான் உன்னை காதலிக்கிறேன்
+నేను నిన్ను ప్రేమిస్తున్నాను
+ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ
+ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ</textarea></div>
+<button id="applyWords" style="width:100%;margin-bottom:14px">Apply text & translations</button>
+<div class="hint" style="border:0;padding:0;margin:0 0 14px">Enter your own phrase above, then add its translations below, one per line. The app repeats your phrases in continuous horizontal rows to build the portrait. No translation service or internet connection is used.</div>
+</div>
+<div class="section"><h3>Text portrait</h3>
+<div class="control"><label for="photoGlow">Text glow intensity <span class="val" id="photoGlowV">35%</span></label><input id="photoGlow" type="range" min="0" max="100" value="35"></div>
+<div class="control"><label for="photoVisibility">Text visibility <span class="val" id="photoVisibilityV">78%</span></label><input id="photoVisibility" type="range" min="0" max="100" value="78"></div>
+<div class="control"><label for="density">Text size / density <span class="val" id="densityV">7 px</span></label><input id="density" type="range" min="5" max="14" value="7"></div>
+<div class="control"><label for="contrast">Text contrast <span class="val" id="contrastV">90%</span></label><input id="contrast" type="range" min="40" max="100" value="90"></div>
+<div class="control"><label for="baseStyle">Text colour outside lens</label><select id="baseStyle"><option value="photo">Match photo tones</option><option value="white">Bright white</option><option value="rose">Rose pink</option></select></div>
+</div>
+<div class="section"><h3>Magnifying lens</h3>
+<div class="control"><label for="zoom">Magnification <span class="val" id="zoomV">2.5×</span></label><input id="zoom" type="range" min="1" max="5" step=".1" value="2.5"></div>
+<div class="control"><label for="lens">Lens diameter <span class="val" id="lensV">150 px</span></label><input id="lens" type="range" min="80" max="230" value="150"></div>
+<div class="control"><label for="lensFilter">Lens glow tone</label><select id="lensFilter"><option value="pink">Rose-pink glow</option><option value="violet">Violet neon glow</option><option value="gold">Rose-gold glow</option><option value="cyan">Electric cyan glow</option><option value="aurora">Aurora glow</option><option value="warm">Warm photo glow</option><option value="outline">Text outline</option><option value="clean">Clean / no effect</option></select></div>
+<div class="control"><label for="lensOutline">Text outline colour</label><select id="lensOutline"><option value="#ffffff">White</option><option value="#ff79c6">Rose pink</option><option value="#b78cff">Violet</option><option value="#64eaff">Ice cyan</option><option value="#ffd28a">Champagne gold</option></select></div>
+</div>
+<div class="hint">The uploaded photo is used only as a tonal guide. The artwork and PNG export contain text only; no original-photo layer is placed underneath. Lens glow tones and the optional text-outline treatment affect only the circular magnifier.</div>
+</aside></div></div>
+<script>
+(()=> {
+"use strict";
+const defaultTranslations=["I LOVE YOU","TE AMO","JE T'AIME","TI AMO","ICH LIEBE DICH","愛してる","사랑해","Я ТЕБЯ ЛЮБЛЮ","SENI SEVIYORUM","EU TE AMO","我爱你","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"];
+let phrases=[...defaultTranslations];
+const $=id=>document.getElementById(id),canvas=$("art"),ctx=canvas.getContext("2d");
+const source=document.createElement("canvas"),sctx=source.getContext("2d",{willReadFrequently:true});
+const scene=document.createElement("canvas"),sc=scene.getContext("2d");
+const photoFx=document.createElement("canvas"),fx=photoFx.getContext("2d");
+let W=0,H=0,img=null,words=[],pointer={x:-1000,y:-1000,on:false},raf=0,sceneDirty=true,lensDirty=true,measureCanvas=document.createElement("canvas"),measureCtx=measureCanvas.getContext("2d"),rendering=false,renderEpoch=0;
+const ids=["photoGlow","photoVisibility","density","contrast","zoom","lens"];
+ids.forEach(id=>$(id).addEventListener("input",()=>{
+ const v=$(id).value;
+ $(id+"V").textContent=id==="zoom"?Number(v).toFixed(1)+"×":v+(id==="density"||id==="lens"?" px":"%");
+ if(id==="density"&&img)buildWords();
+ if(id==="photoGlow"||id==="photoVisibility"||id==="density"||id==="contrast"){sceneDirty=true;lensDirty=true;renderEpoch++;}
+ if(id==="zoom"||id==="lens")lensDirty=true;
+ scheduleDraw();
+}));
+$("lensFilter").addEventListener("change",()=>{lensDirty=true;scheduleDraw();});
+$("lensOutline").addEventListener("change",()=>{lensDirty=true;scheduleDraw();});
+$("baseStyle").addEventListener("change",()=>{sceneDirty=true;lensDirty=true;renderEpoch++;scheduleDraw();});
+let textUpdateTimer=0;
+function applyCurrentWords(showAlert=false){
+ const main=$("customText").value.trim();
+ const extra=$("translations").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const next=[...(main?[main]:[]),...extra].map(v=>v.replace(/\s+/g," ").trim().slice(0,60)).filter(Boolean).slice(0,40);
+ if(!next.length){if(showAlert)alert("Please enter at least one text phrase.");return;}
+ phrases=next;
+ if(img)buildWords();
+ sceneDirty=true;lensDirty=true;renderEpoch++;scheduleDraw();
+ $("status").textContent=img?`Updated · ${phrases.length} text versions · ${words.length.toLocaleString()} placements`:`${phrases.length} text versions ready. Upload a photo to begin.`;
+}
+$("applyWords").addEventListener("click",()=>applyCurrentWords(true));
+// Text edits now refresh the mosaic automatically after typing pauses.
+["customText","translations"].forEach(id=>$(id).addEventListener("input",()=>{
+ clearTimeout(textUpdateTimer);textUpdateTimer=setTimeout(()=>applyCurrentWords(false),450);
+}));
+function sizeAll(){[canvas,source,scene,photoFx].forEach(c=>{c.width=W;c.height=H;});}
+function loadImage(image){
+ img=image;renderEpoch++;
+ // Keep the working canvas modest so appearance controls stay responsive on
+ // ordinary laptops, while retaining enough detail for a recognizable face.
+ const scale=Math.min(1050/image.width,1450/image.height,1.5);
+ W=Math.max(1,Math.round(image.width*scale));
+ H=Math.max(1,Math.round(image.height*scale));
+ sizeAll();
+ sctx.clearRect(0,0,W,H);
+ sctx.drawImage(image,0,0,W,H);
+ buildWords();
+ pointer={x:-1000,y:-1000,on:false};
+ $("empty").style.display="none";
+ $("save").disabled=$("reset").disabled=false;
+ $("status").textContent=`Text portrait ready · ${W} × ${H} px · ${words.length.toLocaleString()} text placements`;
+ sceneDirty=true;lensDirty=true;scheduleDraw();
+}
+function buildWords(){
+ if(!img||!W||!H)return;
+ const data=sctx.getImageData(0,0,W,H).data;
+ const baseSize=+$ ("density").value;
+ words=[];
+ let row=0;
+ // Render at glyph-level instead of assigning one brightness to a whole phrase.
+ // This preserves facial edges and small details while keeping every row readable.
+ const lineStep=Math.max(baseSize+1,Math.round(baseSize*1.22));
+ const segmenter=(typeof Intl!=='undefined'&&Intl.Segmenter)?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+ const getGlyphs=s=>segmenter?Array.from(segmenter.segment(s),v=>v.segment):Array.from(s);
+ const sample=(cx,cy,rx,ry)=>{
+  const x0=Math.max(0,Math.floor(cx-rx)),x1=Math.min(W-1,Math.ceil(cx+rx));
+  const y0=Math.max(0,Math.floor(cy-ry)),y1=Math.min(H-1,Math.ceil(cy+ry));
+  let sum=0,n=0;
+  for(let yy=y0;yy<=y1;yy+=Math.max(1,Math.floor((y1-y0+1)/3))){
+   for(let xx=x0;xx<=x1;xx+=Math.max(1,Math.floor((x1-x0+1)/3))){
+    const i=(yy*W+xx)*4;sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];n++;
+   }
+  }
+  return n?sum/(n*255):0;
+ };
+ for(let y=baseSize*.72;y<H+baseSize;y+=lineStep){
+  let x=0,phraseIndex=row%phrases.length,guard=0;
+  while(x<W&&guard<3000){
+   const phrase=String(phrases[phraseIndex%phrases.length]||'I LOVE YOU').slice(0,60);
+   measureCtx.font=`700 ${baseSize}px Arial,"Noto Sans",sans-serif`;
+   const glyphs=getGlyphs(phrase);
+   for(const glyph of glyphs){
+    if(x>=W)break;
+    const width=Math.max(1,measureCtx.measureText(glyph).width);
+    const lum=sample(x+width*.5,y,Math.max(1,width*.42),Math.max(1,baseSize*.42));
+    words.push({text:glyph,x,y,w:width,lum,r:255*lum,g:255*lum,b:255*lum,size:baseSize});
+    x+=width;
+   }
+   // A small word gap, not a large blank tile, keeps the rows continuous.
+   x+=Math.max(1,baseSize*.22);
+   phraseIndex++;guard++;
+   if(words.length>=90000)break;
+  }
+  row++;
+  if(words.length>=90000)break;
+ }
+ if(words.length){
+  const sorted=words.map(p=>p.lum).sort((a,b)=>a-b);
+  const lo=sorted[Math.floor((sorted.length-1)*.035)],hi=sorted[Math.floor((sorted.length-1)*.975)];
+  const range=Math.max(.10,hi-lo);
+  for(const p of words){
+   // Lift shadow detail gently, while preserving the brightest facial features.
+   const normalized=Math.max(0,Math.min(1,(p.lum-lo)/range));
+   p.tone=Math.pow(normalized,.78);
+  }
+ }
+}
+function makePhotoLayer(){
+ // V9: the source photo is analysis-only. Never paint the original photo
+ // onto the artwork; the portrait is formed exclusively from text glyphs.
+ fx.clearRect(0,0,W,H);
+}
+function textColor(p,filter,style){const tone=p.tone??p.lum;const c=30+225*Math.pow(tone,.78);
+ if(filter==="rainbow")return `hsl(${(p.x/W*260+p.y/H*100)%360} 100% 68%)`;
+ if(filter==="neon")return `rgb(255,${Math.max(30,c*.32)|0},${Math.min(255,c+105)})`;
+ if(filter==="gold")return `rgb(255,${Math.min(235,130+c*.42)|0},${Math.min(165,35+c*.3)|0})`;
+ if(filter==="ice")return `rgb(${Math.max(80,c*.55)|0},${Math.min(255,c*.9+65)|0},255)`;
+ if(filter==="outline")return "#fff";
+ if(style==="rose")return `rgb(255,${Math.min(190,c*.45)|0},${Math.min(235,c*.8+35)|0})`;
+ if(style==="white")return `rgb(${Math.min(255,c)|0},${Math.min(255,c)|0},${Math.min(255,c)|0})`;
+ return `rgb(${Math.min(255,c*(.42+p.r/255*.58))|0},${Math.min(255,c*(.42+p.g/255*.58))|0},${Math.min(255,c*(.42+p.b/255*.58))|0})`;
+}
+function renderSceneStart(target){
+ target.clearRect(0,0,W,H);
+ target.fillStyle="#080610";target.fillRect(0,0,W,H);
+}
+function nextFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+// Draw in small batches so changing a mosaic filter never blocks the browser UI.
+async function drawGlyphsChunked(out,filter,epoch){
+ const contrast=+$ ("contrast").value/100;
+ const visibility=+$ ("photoVisibility").value/100;
+ const style=$("baseStyle").value;
+ out.save();out.textBaseline="middle";out.filter="none";
+ const chunk=2600;
+ for(let i=0;i<words.length;i+=chunk){
+  if(epoch!==renderEpoch){out.restore();return false;}
+  const stop=Math.min(words.length,i+chunk);
+  for(let j=i;j<stop;j++){
+   const p=words[j],tone=p.tone??p.lum;
+   if(tone<.012)continue;
+   const tonal=Math.pow(Math.max(0,(tone-.005)/.995),.92);
+   out.globalAlpha=Math.max(.035,Math.min(1,visibility*tonal*(.20+contrast*1.18)));
+   out.font=`700 ${p.size}px Arial,"Noto Sans",sans-serif`;
+   out.fillStyle=textColor(p,filter,style);
+   out.fillText(p.text,p.x,p.y);
+  }
+  await nextFrame();
+ }
+ out.restore();return epoch===renderEpoch;
+}
+async function renderSceneChunked(target,filter,epoch){
+ renderSceneStart(target);
+ const glow=+$ ("photoGlow").value/100;
+ if(glow>.01){
+  fx.clearRect(0,0,W,H);
+  if(!await drawGlyphsChunked(fx,filter,epoch))return false;
+  if(epoch!==renderEpoch)return false;
+  target.save();target.globalAlpha=glow*.30;target.filter="blur(1.4px)";target.drawImage(photoFx,0,0);target.restore();
+ }
+ return await drawGlyphsChunked(target,filter,epoch);
+}
+const lensBuffer=document.createElement("canvas"),lensBufferCtx=lensBuffer.getContext("2d",{willReadFrequently:true});
+function drawLens(){
+ if(!pointer.on)return;
+ const d=Math.max(80,Math.round(+$ ("lens").value)),rad=d/2,mag=+$ ("zoom").value,crop=d/mag;
+ const sx=Math.max(0,Math.min(W-crop,pointer.x-crop/2)),sy=Math.max(0,Math.min(H-crop,pointer.y-crop/2));
+ const mode=$("lensFilter").value;
+ const looks={pink:{filter:"saturate(1.45) hue-rotate(300deg) brightness(1.12)",glow:"#ff65bd"},violet:{filter:"saturate(1.6) hue-rotate(245deg) brightness(1.1)",glow:"#ad72ff"},gold:{filter:"sepia(.42) saturate(1.35) brightness(1.13)",glow:"#ffc477"},cyan:{filter:"saturate(1.5) hue-rotate(155deg) brightness(1.12)",glow:"#55eaff"},aurora:{filter:"saturate(1.8) hue-rotate(190deg) brightness(1.12)",glow:"#79ffd6"},warm:{filter:"sepia(.22) saturate(1.25) brightness(1.1)",glow:"#ffad86"},outline:{filter:"contrast(1.25) brightness(1.08)",glow:$("lensOutline").value},clean:{filter:"none",glow:"transparent"}};
+ const look=looks[mode]||looks.pink;
+ ctx.save();ctx.beginPath();ctx.arc(pointer.x,pointer.y,rad,0,Math.PI*2);ctx.clip();
+ ctx.filter=look.filter;ctx.shadowColor=look.glow;ctx.shadowBlur=mode==="clean"?0:Math.max(5,d*.10);
+ ctx.drawImage(scene,sx,sy,crop,crop,pointer.x-rad,pointer.y-rad,d,d);
+ ctx.shadowBlur=0;ctx.filter="none";
+ if(mode==="outline"){
+  // Detect bright glyph edges in the small magnifier crop and trace them in the chosen colour.
+  lensBuffer.width=d;lensBuffer.height=d;
+  lensBufferCtx.clearRect(0,0,d,d);
+  lensBufferCtx.drawImage(scene,sx,sy,crop,crop,0,0,d,d);
+  try{
+   const pixels=lensBufferCtx.getImageData(0,0,d,d),data=pixels.data;
+   ctx.fillStyle=$("lensOutline").value;
+   for(let yy=1;yy<d-1;yy++)for(let xx=1;xx<d-1;xx++){
+    const i=(yy*d+xx)*4;
+    const lum=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];
+    if(lum<115)continue;
+    const l=(yy*d+xx-1)*4,r=(yy*d+xx+1)*4,u=((yy-1)*d+xx)*4,b=((yy+1)*d+xx)*4;
+    const edge=Math.abs(lum-(.2126*data[l]+.7152*data[l+1]+.0722*data[l+2]))+Math.abs(lum-(.2126*data[r]+.7152*data[r+1]+.0722*data[r+2]))+Math.abs(lum-(.2126*data[u]+.7152*data[u+1]+.0722*data[u+2]))+Math.abs(lum-(.2126*data[b]+.7152*data[b+1]+.0722*data[b+2]));
+    if(edge>85)ctx.fillRect(pointer.x-rad+xx,pointer.y-rad+yy,1.15,1.15);
+   }
+  }catch(e){console.warn("Lens outline skipped",e);}
+ }
+ ctx.restore();
+ ctx.beginPath();ctx.arc(pointer.x,pointer.y,rad,0,Math.PI*2);ctx.lineWidth=3;ctx.strokeStyle=look.glow;ctx.shadowColor=look.glow;ctx.shadowBlur=mode==="clean"?0:18;ctx.stroke();ctx.shadowBlur=0;
+ ctx.beginPath();ctx.arc(pointer.x,pointer.y,rad-5,0,Math.PI*2);ctx.lineWidth=1;ctx.strokeStyle="#ffffffa8";ctx.stroke();
+}
+function scheduleDraw(){
+ if(!img||raf)return;
+ raf=requestAnimationFrame(drawFrame);
+}
+async function drawFrame(){
+ raf=0;
+ if(rendering){return;}
+ rendering=true;
+ const epoch=renderEpoch;
+ try{
+  if(sceneDirty){
+   const ok=await renderSceneChunked(sc,null,epoch);
+   if(!ok)return;
+   sceneDirty=false;lensDirty=true;
+  }
+  if(epoch===renderEpoch){ctx.clearRect(0,0,W,H);ctx.drawImage(scene,0,0);drawLens();lensDirty=false;}
+ }catch(err){console.error("Portrait render failed:",err);$("status").textContent="Rendering issue: try a smaller image or lower text density.";}
+ finally{
+  rendering=false;
+  if(sceneDirty||lensDirty)scheduleDraw();
+ }
+}
+canvas.addEventListener("pointermove",e=>{
+ const r=canvas.getBoundingClientRect();
+ pointer.x=(e.clientX-r.left)*W/r.width;pointer.y=(e.clientY-r.top)*H/r.height;
+ pointer.on=true;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!rendering){ctx.clearRect(0,0,W,H);ctx.drawImage(scene,0,0);drawLens();}});
+});
+canvas.addEventListener("pointerleave",()=>{pointer.on=false;if(!rendering){ctx.clearRect(0,0,W,H);ctx.drawImage(scene,0,0);}});
+$("file").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return alert("Please select an image.");const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{loadImage(im);URL.revokeObjectURL(url);};im.onerror=()=>{alert("Could not load image.");URL.revokeObjectURL(url);};im.src=url;});
+$("reset").addEventListener("click",()=>{pointer.on=false;if(!rendering){ctx.clearRect(0,0,W,H);ctx.drawImage(scene,0,0);}});
+$("save").addEventListener("click",async()=>{if(!img)return;const epoch=renderEpoch;const out=document.createElement("canvas");out.width=W;out.height=H;const o=out.getContext("2d");$("status").textContent="Preparing PNG export…";const ok=await renderSceneChunked(o,null,epoch);if(!ok){$("status").textContent="Settings changed; please export again.";return;}out.toBlob(blob=>{if(!blob)return;const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download="i-love-you-text-portrait-v15.png";a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);$("status").textContent="PNG export ready.";},"image/png");});
+})();
+</script></body></html>
